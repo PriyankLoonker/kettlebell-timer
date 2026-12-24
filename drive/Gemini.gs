@@ -33,14 +33,14 @@ function watch() {
     if (!f) return console.log('Nothing new.');
     const tries = +(f.appProperties && f.appProperties.kbTries || 0) + 1;
     try {
-      const text = report_(f, key, p.getProperty('MODEL') || 'gemini-3.8-flash');
+      const text = report_(f, key, (p.getProperty('MODEL') || 'gemini-3.8-flash,gemini-4-hydrogen,gemini-3.6-flash').split(','));
       text_({name: 'gemini ' + f.name.replace(/\.\w+$/, '') + '.md', text: 'Gemini report on ' + f.name + '\nhttps://drive.google.com/file/d/' + f.id + '/view\n\n' + text}, p.getProperty('INBOX'));
       mark_(f.id, {kbReport: 'done'});
       console.log('Report saved: ' + f.name);
     } catch (e) {
       const m = String(e.message || e).slice(0, 300);
       console.log(f.name + ': ' + m);
-      if (/^429/.test(m)) return; // free limit reached, try again on a later run
+      if (/^(429|503)/.test(m)) return; // busy or free limit reached, try again on a later run
       mark_(f.id, tries < 3 ? {kbTries: String(tries)} : {kbReport: 'failed'});
       if (tries >= 3) text_({name: 'gemini failed ' + f.name + '.md', text: 'Gemini could not report on ' + f.name + ' after 3 tries.\n\n' + m}, p.getProperty('INBOX'));
     }
@@ -52,7 +52,7 @@ function gem_(url, key, o) {
   if (r.getResponseCode() >= 300) throw new Error(r.getResponseCode() + ' ' + r.getContentText().slice(0, 250));
   return r;
 }
-function report_(f, key, model) {
+function report_(f, key, models) {
   // Copy the video from Drive to Gemini in 8 MB pieces.
   const total = +f.size, step = 8 * 1048576;
   const h = gem_(GEM + 'upload/v1beta/files', key, {method: 'post', contentType: 'application/json', payload: JSON.stringify({file: {display_name: f.id}}),
@@ -70,8 +70,13 @@ function report_(f, key, model) {
     if (g.state !== 'ACTIVE') throw new Error('Gemini could not read the video: ' + g.state);
     console.log('Gemini has read it');
     const sec = f.videoMediaMetadata && f.videoMediaMetadata.durationMillis / 1000 || 60, fps = Math.max(1, Math.min(10, Math.floor(700 / sec)));
-    const d = JSON.parse(gem_(GEM + 'v1beta/models/' + model + ':generateContent', key, {method: 'post', contentType: 'application/json', payload: JSON.stringify({
-      contents: [{role: 'user', parts: [{fileData: {mimeType: g.mimeType, fileUri: g.uri}, videoMetadata: {fps: fps}}, {text: PROMPT(f.name)}]}]})}).getContentText());
+    const ask = JSON.stringify({contents: [{role: 'user', parts: [{fileData: {mimeType: g.mimeType, fileUri: g.uri}, videoMetadata: {fps: fps}}, {text: PROMPT(f.name)}]}]});
+    let d, model;
+    for (let i = 0; i < models.length && !d; i++) {
+      model = models[i].trim();
+      try { d = JSON.parse(gem_(GEM + 'v1beta/models/' + model + ':generateContent', key, {method: 'post', contentType: 'application/json', payload: ask}).getContentText()); }
+      catch (e) { console.log(model + ': ' + String(e.message).slice(0, 120)); if (i === models.length - 1 || !/^(404|429|500|503)|time/i.test(e.message)) throw e; }
+    }
     const c = d.candidates && d.candidates[0], text = c && c.content && (c.content.parts || []).filter(x => x.text && !x.thought).map(x => x.text).join('');
     if (!text) throw new Error('Empty answer: ' + JSON.stringify(c && c.finishReason || d.promptFeedback || ''));
     return text + '\n\n---\n' + model + ', ' + fps + ' frames a second, ' + (d.usageMetadata && d.usageMetadata.totalTokenCount || '?') + ' tokens';
