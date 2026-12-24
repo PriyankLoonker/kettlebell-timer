@@ -1,6 +1,7 @@
 // Private mailbox for the Kettlebell timer. Runs in your own Google account.
-// It takes logs, feedback and videos from the app and saves them in a Drive folder it creates.
-// It can only see files it made itself (drive.file scope). No keys live in this file.
+// It only adds files: logs and feedback to the INBOX folder, videos to the VIDEOS folder.
+// Both folder ids are in Project Settings > Script properties, so videos can go to any folder you own.
+// Saving into a folder the script did not make needs Google's full Drive permission. No keys live in this file.
 const API = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
 const props = () => PropertiesService.getScriptProperties();
@@ -14,6 +15,13 @@ function setup() {
     p.setProperties({INBOX: folder_('Inbox', root), VIDEOS: folder_('Form videos', root), KEY: Utilities.getUuid().replace(/-/g, '')});
   }
   console.log('Key for the app: ' + p.getProperty('KEY'));
+}
+// Run after changing a folder. Shows where files will go.
+function check() {
+  ['INBOX', 'VIDEOS'].forEach(k => {
+    const f = JSON.parse(UrlFetchApp.fetch(API + '/' + props().getProperty(k) + '?fields=name,capabilities/canAddChildren', {headers: auth()}).getContentText());
+    console.log(k + ': ' + f.name + ', can save: ' + f.capabilities.canAddChildren);
+  });
 }
 function folder_(name, parent) {
   const meta = {name: name, mimeType: 'application/vnd.google-apps.folder'};
