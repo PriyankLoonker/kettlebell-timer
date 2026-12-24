@@ -60,13 +60,15 @@ function report_(f, key, model) {
   const to = h['x-goog-upload-url'] || h['X-Goog-Upload-URL'] || h['X-Goog-Upload-Url'];
   let g;
   for (let a = 0; a < total; a += step) {
-    const b = Math.min(total, a + step), part = UrlFetchApp.fetch(API + '/' + f.id + '?alt=media', {headers: Object.assign({Range: 'bytes=' + a + '-' + (b - 1)}, auth())}).getContent();
+    const b = Math.min(total, a + step), part = UrlFetchApp.fetch(API + '/' + f.id + '?alt=media', {headers: Object.assign({Range: 'bytes=' + a + '-' + (b - 1)}, auth())}).getBlob(); // a blob passes straight through; a byte array takes minutes
     const r = gem_(to, key, {method: 'post', contentType: 'application/octet-stream', payload: part, headers: {'X-Goog-Upload-Offset': String(a), 'X-Goog-Upload-Command': b === total ? 'upload, finalize' : 'upload'}});
     if (b === total) g = JSON.parse(r.getContentText()).file;
   }
+  console.log('Copied to Gemini');
   try {
     for (let i = 0; g.state === 'PROCESSING' && i < 30; i++) { Utilities.sleep(4000); g = JSON.parse(gem_(GEM + 'v1beta/' + g.name, key, {}).getContentText()); }
     if (g.state !== 'ACTIVE') throw new Error('Gemini could not read the video: ' + g.state);
+    console.log('Gemini has read it');
     const sec = f.videoMediaMetadata && f.videoMediaMetadata.durationMillis / 1000 || 60, fps = Math.max(1, Math.min(10, Math.floor(700 / sec)));
     const d = JSON.parse(gem_(GEM + 'v1beta/models/' + model + ':generateContent', key, {method: 'post', contentType: 'application/json', payload: JSON.stringify({
       contents: [{role: 'user', parts: [{fileData: {mimeType: g.mimeType, fileUri: g.uri}, videoMetadata: {fps: fps}}, {text: PROMPT(f.name)}]}]})}).getContentText());
