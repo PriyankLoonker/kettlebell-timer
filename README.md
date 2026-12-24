@@ -32,4 +32,8 @@ The app saves feedback notes with the lift and set they were made on. Once linke
 
 To link: make a project at script.google.com with the two files in `drive/`, run `setup`, deploy as a web app (run as me, access anyone), then enter the address and key in the app. Never commit the key.
 
+Each clip is sent as two files. The main one is for Instagram: 1080p H.264, or the original if it is HDR, already small, or shrinking is turned off. The `(form check)` one has no sound and is kept under 9 MB, because Claude's Drive connector cannot download files over 10 MB. Claude: use the `(form check)` file to look at technique.
+
+`vendor/` holds Mediabunny 1.66.6 (MPL-2.0), which does the video work on the phone.
+
 This repo is public. Keep health data and training history out of it.

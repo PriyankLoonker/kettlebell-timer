@@ -1,4 +1,4 @@
-// Feedback, videos and the link to Google Drive. Loaded after app.js.
+// Feedback and the link to Google Drive. Loaded after app.js.
 const IKEY='kb-inbox-v1';let box={notes:[],queue:[],url:'',key:''},noteKind='App',noteFrom='home',busy=false;
 try{box={...box,...JSON.parse(localStorage.getItem(IKEY)||'{}')}}catch(e){}
 const keep=()=>{try{localStorage.setItem(IKEY,JSON.stringify(box))}catch(e){}};
@@ -45,29 +45,5 @@ $('lSave').onclick=async()=>{
 };
 $('unlink').onclick=()=>{box.url=box.key='';keep();status();$('linkBox').close()};
 
-// Videos
-let vid=null;
-$('video').onclick=()=>{vid=null;$('vFile').value='';$('vName').value='';$('vMsg').textContent='';$('vBar').hidden=true;$('vGo').textContent=linked()?'Upload to Drive':'Send to Drive app';$('vBox').showModal()};
-$('vFile').onchange=()=>{vid=$('vFile').files[0]||null;$('vMsg').textContent=vid?`${(vid.size/1048576).toFixed(0)} MB`:''};
-const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(Error('Could not read the video'));r.readAsDataURL(blob)});
-$('vGo').onclick=async()=>{
-  if(!vid)return $('vMsg').textContent='Choose a video first.';
-  const f=vid,ext=(f.name.match(/\.\w+$/)||['.mov'])[0],name=`${today()} ${$('vName').value.trim()||'form video'}${ext}`,mime=f.type||'video/quicktime';
-  if(!linked()){
-    const file=new File([f],name,{type:mime});
-    if(!navigator.canShare||!navigator.canShare({files:[file]}))return $('vMsg').textContent='Link Google Drive first.';
-    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')$('vMsg').textContent='Could not open the share sheet.'}return;
-  }
-  const size=6*1048576;$('vGo').disabled=true;$('vBar').hidden=false;$('vBar').value=0;wake();
-  try{
-    const {session}=await post({type:'start',name,mime});
-    for(let from=0;from<f.size;from+=size){
-      const data=await b64(f.slice(from,from+size));await post({type:'chunk',session,from,total:f.size,data});
-      $('vBar').value=Math.min(1,(from+size)/f.size);$('vMsg').textContent=`${Math.round($('vBar').value*100)}%. Keep the app open.`;
-    }
-    $('vMsg').textContent='Saved in Form videos.';vid=null;$('vFile').value='';
-  }catch(e){$('vMsg').textContent=`Upload failed: ${e.message}. Try again.`}
-  $('vGo').disabled=false;
-};
 addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
 status();flush();
