@@ -203,7 +203,7 @@
      "left": 2,
      "right": 2,
      "rest": 90,
-     "cue": "Left first. Hold every left rep for 1 second, biceps by the ear.",
+     "cue": "Left first. Punch up early, then freeze every left rep for 1 second, biceps by the ear.",
      "check": "steady"
     },
     {
@@ -226,7 +226,7 @@
      "left": 8,
      "right": 8,
      "rest": 60,
-     "cue": "Left first. Hold every left rep for 1 second, biceps by the ear.",
+     "cue": "Left first. Punch up early, then freeze every left rep for 1 second, biceps by the ear.",
      "countReps": true
     },
     {
