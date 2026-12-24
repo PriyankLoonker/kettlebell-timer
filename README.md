@@ -36,7 +36,7 @@ To link: make a project at script.google.com with the files in `drive/`, run `se
 
 Each clip is sent as two files. The main one is for Instagram: 1080p H.264, or the original if it is HDR, already small, or shrinking is turned off. The `(form check)` one has no sound and is kept under 9 MB, because Claude's Drive connector cannot download files over 10 MB. Claude: use the `(form check)` file to look at technique.
 
-`vendor/` holds Mediabunny 1.66.6 (MPL-2.0), which does the video work on the phone.
+`vendor/` holds Mediabunny 1.66.6 (MPL-2.0), which does the video work on the phone. `vendor/pose/` holds MediaPipe Pose (Apache-2.0), the body tracker behind Read a clip (`read.js`). It is a test: it counts overhead reps, holds and arm lean on the phone, and sends the text and joint positions to the Inbox as `read test` and `read track` files.
 
 `drive/Gemini.gs` sends each new video to Gemini and saves a `gemini ...md` report in the Inbox. It needs the script property `GEMINI` (an API key, never in this repo) and a 10-minute timer on `watch`. Claude: treat a report as a second opinion, and check it against the video and the log.
 

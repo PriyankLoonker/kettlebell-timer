@@ -61,11 +61,12 @@ dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-p
 .tile{position:relative;padding:0;overflow:hidden;aspect-ratio:3/4;background:#171a1f;border-width:3px}.tile img{width:100%;height:100%;object-fit:cover;display:block}.tile b{position:absolute;left:6px;bottom:6px;background:#0b0d10;color:#fff;font-size:13px;padding:2px 6px;border-radius:5px}
 .tile[aria-pressed=true]{border-color:#ff6a3d;background:#171a1f}.tile[aria-pressed=true]::after{content:"✓";position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:#ff6a3d;color:#0b0d10;line-height:26px}
 #cBar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:grid;gap:10px}#cGo:disabled{opacity:.5}#pVid{width:100%;max-height:50vh;background:#000;border-radius:10px}
+#rShots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;font-size:14px}#rShots canvas{width:100%;display:block;border-radius:6px}
 </style>
 </head>
 <body>
 <section class="app" id="home"><main><h1>Workouts</h1><div id="list" style="display:grid;gap:10px"></div><p class="soft" id="fresh"></p></main>
-  <div class="row"><button id="clipsHome">Clips</button><button id="video">Upload from Photos</button></div><div class="row"><button id="noteHome">Give feedback</button><button id="link"></button></div></section>
+  <div class="row"><button id="clipsHome">Clips</button><button id="video">Upload from Photos</button></div><div class="row"><button id="noteHome">Give feedback</button><button id="link"></button></div><div class="row"><button id="readOpen">Read a clip (test)</button></div></section>
 <section class="app" id="intro" hidden>
   <main><h1 id="iTitle"></h1><p class="cue" id="iSub"></p><ol id="iList"></ol>
   <p class="soft">Tap once when a set is done. Rests and carries run by themselves. Volume up, silent mode off.</p></main>
@@ -92,6 +93,9 @@ dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-p
 </section>
 <dialog id="player" aria-labelledby="pT"><div><h2 id="pT"></h2><video id="pVid" controls playsinline></video><p class="soft" id="pInfo"></p><p class="soft" id="pMsg" role="status"></p>
   <button class="go" id="pShare">Save to Photos or share</button><div class="row"><button id="pDel">Delete</button><button data-close>Close</button></div></div></dialog>
+<dialog id="readBox" aria-labelledby="rT"><div><h2 id="rT">Read a clip</h2><p class="soft">Counts overhead reps and checks the lockout: snatch, press, jerk. The video stays on this phone.</p>
+  <label>Choose one video<input type="file" id="rFile" accept="video/*"></label><progress id="rBar" max="1" value="0" hidden></progress><p class="soft" id="rMsg" role="status"></p>
+  <pre id="rOut" hidden></pre><div id="rShots"></div><button data-close>Close</button></div></dialog>
 <dialog id="note" aria-labelledby="nT"><div><h2 id="nT">Feedback</h2>
   <div class="row"><button id="kApp">App</button><button id="kWork">Workout</button></div>
   <textarea id="noteText" rows="4" aria-label="Your feedback" placeholder="What should change? You can dictate this."></textarea>
@@ -109,5 +113,6 @@ dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-p
 <script src="inbox.js"></script>
 <script src="video.js"></script>
 <script src="film.js"></script>
+<script src="read.js"></script>
 </body>
 </html>
