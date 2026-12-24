@@ -1,49 +1,254 @@
 {
-  "updated": "2026-12-24",
-  "sessions": [
+ "updated": "2026-12-24",
+ "sessions": [
+  {
+   "id": "2026-12-26-c",
+   "date": "2026-12-26",
+   "title": "Day C: jerk and complex",
+   "minutes": 45,
+   "bells": "2×20, 1×28, pull-up bar",
+   "blocks": [
     {
-      "id": "2026-12-26-c", "date": "2026-12-26", "title": "Day C: jerk and complex", "minutes": 45, "bells": "2×20, 1×28, pull-up bar",
-      "blocks": [
-        {"name": "Warm-up", "rounds": 2, "items": [
-          {"name": "Goblet squat 20", "reps": 8, "cue": "No rest after this."},
-          {"name": "Two-hand swing 28", "reps": 10, "cue": "Every rep fast."},
-          {"name": "Single-arm press 20", "left": 5, "right": 5, "cue": "Left first. Hold every lockout for 2 seconds."}],
-         "primer": {"name": "Primer: double jerk 2×20", "reps": 3, "cue": "Hold each lockout for 2 seconds. Not counted."}},
-        {"name": "Double jerk 2×20", "setup": 60, "setupCue": "Get both 20s.", "sets": 5, "reps": 5, "rest": 75, "cue": "Skill work. Rest is 75 seconds, not 2 minutes.", "check": "steady"},
-        {"name": "Complex 2×20", "setup": 60, "setupCue": "Keep both 20s. The first round starts by itself.", "sets": 20, "everyMinute": true, "say": "2 cleans, 1 press, 3 front squats", "cue": "Strict press only. If the left needs a push, stop."},
-        {"name": "Pull-ups", "setup": 60, "setupCue": "Bells down. Go to the bar.", "sets": 3, "reps": 5, "rest": 90, "cue": "Stop 2 reps short of failure.", "countReps": true},
-        {"name": "Two-hand swing 28", "setup": 60, "setupCue": "Get the 28.", "sets": 4, "reps": 10, "rest": 45, "cue": "Every rep fast."}
-      ]
+     "name": "Warm-up",
+     "rounds": 2,
+     "items": [
+      {
+       "name": "Goblet squat 20",
+       "reps": 8,
+       "cue": "No rest after this."
+      },
+      {
+       "name": "Two-hand swing 28",
+       "reps": 10,
+       "cue": "Every rep fast."
+      },
+      {
+       "name": "Single-arm press 20",
+       "left": 5,
+       "right": 5,
+       "cue": "Left first. Hold every lockout for 2 seconds."
+      }
+     ],
+     "primer": {
+      "name": "Primer: double jerk 2×20",
+      "reps": 3,
+      "cue": "Hold each lockout for 2 seconds. Not counted."
+     }
     },
     {
-      "id": "2026-12-28-a", "date": "2026-12-28", "title": "Day A: double strength", "minutes": 45, "bells": "2×20, 2×24, 1×28, pull-up bar",
-      "blocks": [
-        {"name": "Warm-up", "rounds": 2, "items": [
-          {"name": "Goblet squat 20", "reps": 8, "cue": "No rest after this."},
-          {"name": "Two-hand swing 28", "reps": 10, "cue": "Every rep fast."},
-          {"name": "Single-arm press 20", "left": 5, "right": 5, "cue": "Left first. Hold every lockout for 2 seconds."}],
-         "primer": {"name": "Primer: double clean and press 2×20", "reps": 3, "cue": "Not counted."}},
-        {"name": "Double clean and press 2×24", "setup": 60, "setupCue": "Get both 24s.", "sets": 5, "reps": 4, "rest": 120, "cue": "Strict. Every left lockout crisp. Set 5 is the one to watch.", "check": "crisp", "softEnds": "set"},
-        {"name": "Double front squat 2×24", "setup": 60, "setupCue": "Keep both 24s.", "sets": 4, "reps": 5, "rest": 90, "cue": "Elbows up. Stay tall."},
-        {"name": "Pull-ups", "setup": 60, "setupCue": "Bells down. Go to the bar.", "sets": 4, "reps": 5, "rest": 90, "cue": "Stop 2 reps short of failure.", "countReps": true},
-        {"name": "Single-arm row 28", "setup": 60, "setupCue": "Get the 28.", "sets": 3, "left": 8, "right": 8, "rest": 60, "cue": "Left first. Pause 1 second at the top."},
-        {"name": "Right suitcase carry 28", "setup": 60, "setupCue": "Keep the 28. The first carry starts by itself.", "sets": 3, "seconds": 40, "rest": 45, "cue": "Right hand. Stand tall, no lean."}
-      ]
+     "name": "Double jerk 2×20",
+     "setup": 60,
+     "setupCue": "Get both 20s.",
+     "sets": 5,
+     "reps": 5,
+     "rest": 75,
+     "cue": "Skill work. Rest is 75 seconds, not 2 minutes.",
+     "check": "steady"
     },
     {
-      "id": "2026-12-30-b", "date": "2026-12-30", "title": "Day B: snatch and left press", "minutes": 45, "bells": "1×20, 1×24, 1×28",
-      "blocks": [
-        {"name": "Warm-up", "rounds": 2, "items": [
-          {"name": "Goblet squat 20", "reps": 8, "cue": "No rest after this."},
-          {"name": "Two-hand swing 28", "reps": 10, "cue": "Every rep fast."},
-          {"name": "Single-arm press 20", "left": 5, "right": 5, "cue": "Left first. Hold every lockout for 2 seconds."}],
-         "primer": {"name": "Primer: snatch 20", "left": 5, "right": 5, "cue": "Left first. Not counted."}},
-        {"name": "Snatch 28", "setup": 60, "setupCue": "Get the 28. If the left felt weak in the warm-up, tap Skip block.", "sets": 5, "left": 2, "right": 2, "rest": 90, "cue": "Left first. Left sets the count.", "check": "steady"},
-        {"name": "Strict press 24", "setup": 60, "setupCue": "Swap to the 24.", "sets": 6, "left": 3, "right": 3, "rest": 90, "cue": "Left first. No leg drive. Crisp lockout.", "check": "crisp", "softEnds": "block"},
-        {"name": "Snatch 24", "setup": 60, "setupCue": "Keep the 24. Hands torn? Do half snatches.", "sets": 5, "left": 8, "right": 8, "rest": 60, "cue": "Left first.", "countReps": true},
-        {"name": "Single-arm row 28", "setup": 60, "setupCue": "Swap to the 28.", "sets": 3, "left": 8, "right": 8, "rest": 60, "cue": "Left first. Pause 1 second at the top."},
-        {"name": "Right suitcase carry 28", "setup": 60, "setupCue": "Keep the 28. The first carry starts by itself.", "sets": 3, "seconds": 40, "rest": 45, "cue": "Right hand. Stand tall, no lean."}
-      ]
+     "name": "Complex 2×20",
+     "setup": 60,
+     "setupCue": "Keep both 20s. The first round starts by itself.",
+     "sets": 20,
+     "everyMinute": true,
+     "say": "2 cleans, 1 press, 3 front squats",
+     "cue": "Strict press only. If the left needs a push, stop."
+    },
+    {
+     "name": "Pull-ups",
+     "setup": 60,
+     "setupCue": "Bells down. Go to the bar.",
+     "sets": 3,
+     "reps": 5,
+     "rest": 90,
+     "cue": "Stop 2 reps short of failure.",
+     "countReps": true
+    },
+    {
+     "name": "Two-hand swing 28",
+     "setup": 60,
+     "setupCue": "Get the 28.",
+     "sets": 4,
+     "reps": 10,
+     "rest": 45,
+     "cue": "Every rep fast."
     }
-  ]
+   ]
+  },
+  {
+   "id": "2026-12-28-a",
+   "date": "2026-12-28",
+   "title": "Day A: double strength",
+   "minutes": 45,
+   "bells": "2×20, 2×24, 1×28, pull-up bar",
+   "blocks": [
+    {
+     "name": "Warm-up",
+     "rounds": 2,
+     "items": [
+      {
+       "name": "Goblet squat 20",
+       "reps": 8,
+       "cue": "No rest after this."
+      },
+      {
+       "name": "Two-hand swing 28",
+       "reps": 10,
+       "cue": "Every rep fast."
+      },
+      {
+       "name": "Single-arm press 20",
+       "left": 5,
+       "right": 5,
+       "cue": "Left first. Hold every lockout for 2 seconds."
+      }
+     ],
+     "primer": {
+      "name": "Primer: double clean and press 2×20",
+      "reps": 3,
+      "cue": "Not counted."
+     }
+    },
+    {
+     "name": "Double clean and press 2×24",
+     "setup": 60,
+     "setupCue": "Get both 24s.",
+     "sets": 5,
+     "reps": 4,
+     "rest": 120,
+     "cue": "Strict. Every left lockout crisp. Set 5 is the one to watch.",
+     "check": "crisp",
+     "softEnds": "set"
+    },
+    {
+     "name": "Double front squat 2×24",
+     "setup": 60,
+     "setupCue": "Keep both 24s.",
+     "sets": 4,
+     "reps": 5,
+     "rest": 90,
+     "cue": "Elbows up. Stay tall."
+    },
+    {
+     "name": "Pull-ups",
+     "setup": 60,
+     "setupCue": "Bells down. Go to the bar.",
+     "sets": 4,
+     "reps": 5,
+     "rest": 90,
+     "cue": "Stop 2 reps short of failure.",
+     "countReps": true
+    },
+    {
+     "name": "Single-arm row 28",
+     "setup": 60,
+     "setupCue": "Get the 28.",
+     "sets": 3,
+     "left": 8,
+     "right": 8,
+     "rest": 60,
+     "cue": "Left first. Pause 1 second at the top."
+    },
+    {
+     "name": "Right suitcase carry 28",
+     "setup": 60,
+     "setupCue": "Keep the 28. The first carry starts by itself.",
+     "sets": 3,
+     "seconds": 40,
+     "rest": 45,
+     "cue": "Right hand. Stand tall, no lean."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-b",
+   "date": "2026-12-30",
+   "title": "Day B: snatch and left press",
+   "minutes": 45,
+   "bells": "1×20, 1×24, 1×28",
+   "blocks": [
+    {
+     "name": "Warm-up",
+     "rounds": 2,
+     "items": [
+      {
+       "name": "Goblet squat 20",
+       "reps": 8,
+       "cue": "No rest after this."
+      },
+      {
+       "name": "Two-hand swing 28",
+       "reps": 10,
+       "cue": "Every rep fast."
+      },
+      {
+       "name": "Single-arm press 20",
+       "left": 5,
+       "right": 5,
+       "cue": "Left first. Hold every lockout for 2 seconds."
+      }
+     ],
+     "primer": {
+      "name": "Primer: snatch 20",
+      "left": 5,
+      "right": 5,
+      "cue": "Left first. Not counted."
+     }
+    },
+    {
+     "name": "Snatch 28",
+     "setup": 60,
+     "setupCue": "Get the 28. If the left felt weak in the warm-up, tap Skip block.",
+     "sets": 5,
+     "left": 2,
+     "right": 2,
+     "rest": 90,
+     "cue": "Left first. Hold every left rep for 1 second, biceps by the ear.",
+     "check": "steady"
+    },
+    {
+     "name": "Strict press 24",
+     "setup": 60,
+     "setupCue": "Swap to the 24.",
+     "sets": 6,
+     "left": 3,
+     "right": 3,
+     "rest": 90,
+     "cue": "Left first. No leg drive. Crisp lockout.",
+     "check": "crisp",
+     "softEnds": "block"
+    },
+    {
+     "name": "Snatch 24",
+     "setup": 60,
+     "setupCue": "Keep the 24. Hands torn? Do half snatches.",
+     "sets": 5,
+     "left": 8,
+     "right": 8,
+     "rest": 60,
+     "cue": "Left first. Hold every left rep for 1 second, biceps by the ear.",
+     "countReps": true
+    },
+    {
+     "name": "Single-arm row 28",
+     "setup": 60,
+     "setupCue": "Swap to the 28.",
+     "sets": 3,
+     "left": 8,
+     "right": 8,
+     "rest": 60,
+     "cue": "Left first. Pause 1 second at the top."
+    },
+    {
+     "name": "Right suitcase carry 28",
+     "setup": 60,
+     "setupCue": "Keep the 28. The first carry starts by itself.",
+     "sets": 3,
+     "seconds": 40,
+     "rest": 45,
+     "cue": "Right hand. Stand tall, no lean."
+    }
+   ]
+  }
+ ]
 }
