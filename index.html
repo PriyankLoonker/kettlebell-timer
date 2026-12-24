@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kettlebell timer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kettlebell">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* Orange screen = lift. Near-black screen = rest. */
+@font-face{font-family:Oswald;font-weight:600;src:url(fonts/oswald-600.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-600.woff2)}
+:root{color-scheme:dark;--bg:#0b0d10;--ink:#f6f3ef;--soft:#a9adb4;--line:#30353d;--btn:#ff6a3d;--btnink:#0b0d10}
+body.work{--bg:#ff6a3d;--ink:#0b0d10;--soft:#3a1508;--line:#c9471f;--btn:#0b0d10;--btnink:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#0b0d10}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,.big,.go,.card strong{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,9.4vw,50px)}p{margin:0}
+button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.app{min-height:100%;max-width:640px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#home main{justify-content:flex-start;padding-top:12px}
+.soft{color:var(--soft)}
+.card{display:block;width:100%;text-align:left;padding:16px;font-weight:500}
+.card strong{display:block;font-size:24px;margin:2px 0}
+.card.now{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft)}
+.bars{display:flex;gap:4px}.bars i{height:7px;border-radius:4px;background:var(--line);overflow:hidden}.bars b{display:block;height:100%;background:var(--ink)}
+.big{font-size:clamp(88px,30vw,180px);font-variant-numeric:tabular-nums;line-height:1}
+.sides{display:flex;gap:28px;font-size:19px}.sides .big{font-size:clamp(80px,25vw,150px)}
+.cue{font-size:20px}.do{font-size:26px;font-weight:600;line-height:1.25}
+.next{border-top:1.5px solid var(--line);padding-top:12px;font-size:18px}
+.step{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.step button{width:52px;font-size:24px}.step strong{font-size:24px;min-width:1.6em;text-align:center}
+.go{width:100%;min-height:80px;background:var(--btn);color:var(--btnink);border:0;font-size:26px;border-radius:14px}
+.row{display:flex;gap:8px}.row button{flex:1}
+ol{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1.5px solid var(--line)}li span:last-child{color:var(--soft);text-align:right}
+pre{white-space:pre-wrap;font:500 16px/1.5 Barlow,system-ui,sans-serif;margin:0;padding:14px;border:1.5px solid var(--line);border-radius:10px;-webkit-user-select:text;user-select:text}
+</style>
+</head>
+<body>
+<section class="app" id="home"><main><h1>Workouts</h1><div id="list" style="display:grid;gap:10px"></div><p class="soft" id="fresh"></p></main></section>
+<section class="app" id="intro" hidden>
+  <main><h1 id="iTitle"></h1><p class="cue" id="iSub"></p><ol id="iList"></ol>
+  <p class="soft">Tap once when a set is done. Rests and carries run by themselves. Volume up, silent mode off.</p></main>
+  <button class="go" id="start">Start warm-up</button><div class="row"><button id="iBack">All workouts</button></div>
+</section>
+<section class="app" id="run" hidden>
+  <div class="top"><span id="where"></span><span id="total"></span><button id="sound"></button></div>
+  <div class="bars" id="bars"></div>
+  <main><h1 id="name"></h1><div id="face"></div><p class="do" id="dothis"></p><p class="cue" id="cue"></p>
+    <div class="step" id="adj" hidden><span>Reps you did</span><button id="less" aria-label="One rep fewer">−</button><strong id="reps"></strong><button id="more" aria-label="One rep more">+</button></div>
+    <p class="next" id="next"></p></main>
+  <button class="go" id="go"></button><div class="row" id="alt"></div>
+  <div class="row"><button id="back">Back</button><button id="pause">Pause</button><button id="skip">Skip block</button></div>
+</section>
+<section class="app" id="end" hidden>
+  <main><h1>Session done</h1><p class="cue">Copy this and paste it into Claude.</p><pre id="log"></pre></main>
+  <button class="go" id="copy">Copy log</button><div class="row"><button id="undo">Back to workout</button><button id="again">Do it again</button><button id="eHome">All workouts</button></div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
