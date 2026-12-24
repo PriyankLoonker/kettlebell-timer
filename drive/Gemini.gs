@@ -11,7 +11,8 @@ Write in plain English, short lines, in Markdown, with these headings:
 ## Clip
 Lift, camera angle, length, and what the angle cannot show.
 ## Reps
-A table with one row per rep: number, arm, time at the top (m:ss), elbow locked (yes, no, can't see), arm at the top (vertical, leaning out, leaning in, forward), hold at the top in seconds, anything wrong.
+A table with one row per rep: number, arm, time at the top (m:ss), elbow locked (yes, no, can't see), arm when the bell lands (vertical, leaning out, leaning in), arm at the end of the hold (same words), hold at the top in seconds, anything wrong.
+The arm often lands vertical and then drifts, so check both moments. Call it a press-out only if the bell has already settled on the forearm while the elbow is still bent.
 ## Left against right
 The clearest differences, with times.
 ## Main fix
@@ -19,7 +20,7 @@ The one fault that matters most, the times that show it, and how sure you are (h
 ## Safety
 Anything risky, with times. Otherwise "Nothing seen".
 ## Reel
-The best 5 to 12 seconds to cut (start and end), why, whether the framing works for a vertical Reel, two hooks of at most 8 words, and one caption of at most 25 words. No false claims, no hashtags.`;
+The best 5 to 12 seconds to cut (start and end), why, whether the framing works for a vertical Reel, two hooks of at most 8 words that say something only this clip shows, and one caption of at most 25 words. No false claims, no hashtags.`;
 
 function watch() {
   const p = props(), key = p.getProperty('GEMINI'), lock = LockService.getScriptLock();
@@ -33,7 +34,7 @@ function watch() {
     if (!f) return console.log('Nothing new.');
     const tries = +(f.appProperties && f.appProperties.kbTries || 0) + 1;
     try {
-      const text = report_(f, key, (p.getProperty('MODEL') || 'gemini-3.8-flash,gemini-4-hydrogen,gemini-3.6-flash').split(','));
+      const text = report_(f, key, (p.getProperty('MODEL') || 'gemini-4-hydrogen,gemini-3.8-flash').split(','));
       text_({name: 'gemini ' + f.name.replace(/\.\w+$/, '') + '.md', text: 'Gemini report on ' + f.name + '\nhttps://drive.google.com/file/d/' + f.id + '/view\n\n' + text}, p.getProperty('INBOX'));
       mark_(f.id, {kbReport: 'done'});
       console.log('Report saved: ' + f.name);
