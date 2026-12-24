@@ -71,7 +71,7 @@ function summary(){
 const fullLog=()=>(logs[W.id]||summary())+notesFor(W.id);
 
 // Screens
-const show=id=>{for(const x of['home','intro','run','end'])$(x).hidden=x!==id;scrollTo(0,0)};
+const show=id=>{for(const x of['home','intro','run','end','clips'])$(x).hidden=x!==id;scrollTo(0,0)};
 function home(){
   document.body.className='';show('home');
   const t=today(),next=D.sessions.find(s=>!logs[s.id]);
@@ -85,7 +85,8 @@ function open_(id){
   if(logs[id]){$('log').textContent=fullLog();$('undo').hidden=true;document.body.className='';return show('end')}
   st={...st,id,i:-1,log:{},t0:0,t1:0};save();draw();
 }
-function draw(){
+function draw(){paintStep();if(window.filmSync)filmSync()}
+function paintStep(){
   const i=st.i;
   if(i<0){document.body.className='';show('intro');$('iTitle').textContent=W.title;$('iSub').textContent=`${day(W.date)}. About ${W.minutes} min. Bells: ${W.bells}.`;
     $('iList').innerHTML=B.map(k=>`<li><span>${esc(k.name)}</span><span>${k.items?`${k.rounds} rounds`:k.everyMinute?`${k.sets} rounds, 1 a minute`:`${k.sets} × ${k.seconds?k.seconds+' s':k.left?`L${k.left}/R${k.right}`:k.reps}`}</span></li>`).join('');return}
@@ -123,7 +124,7 @@ $('undo').onclick=()=>{delete logs[W.id];st.t1=0;prune(S.length-1);go(S.length-1
 $('skip').onclick=()=>{wake();go(jump())};
 $('pause').onclick=()=>{wake();if(st.left!=null){st.end=Date.now()+st.left;st.left=null}else st.left=Math.max(0,st.end-Date.now());save();draw()};
 $('sound').onclick=()=>{st.mute=!st.mute;if(st.mute)try{speechSynthesis.cancel()}catch(e){}wake();save();draw()};
-const bump=d=>{const l=st.log[editing];if(l){l.reps=Math.max(0,l.reps+d);save();$('reps').textContent=l.reps}};
+const bump=d=>{const l=st.log[editing];if(l){l.reps=Math.max(0,l.reps+d);save();$('reps').textContent=l.reps;if(window.fixClip)fixClip(editing)}};
 $('less').onclick=()=>bump(-1);$('more').onclick=()=>bump(1);
 $('again').onclick=()=>{delete logs[W.id];st={...st,id:W.id,i:-1,log:{},t0:0,t1:0};save();draw()};
 $('iBack').onclick=$('eHome').onclick=home;

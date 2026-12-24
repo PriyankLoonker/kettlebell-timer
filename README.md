@@ -30,6 +30,8 @@ After training, tap Copy log and paste it into Claude.
 
 The app saves feedback notes with the lift and set they were made on. Once linked to Drive, it sends logs and notes to `Kettlebell app/Inbox` and videos to the folder set as `VIDEOS` in the script properties (Fitness videos). Claude: read the Inbox before writing new sessions. `App` notes are changes to this code, `Workout` notes are for the programme.
 
+Sets can be filmed during a workout (`film.js`): Film next set in a rest, or Film this set. One set at a time unless Every set is on. Clips stay in the phone's own storage with a thumbnail and the set's details. The Clips page plays, selects, uploads, shares and deletes them. File names carry the details, such as `2026-12-26 0712 Double jerk 2x20, set 1 of 5, 5 reps, left steady.mp4`. Filming ends if the app leaves the screen, and at 5 minutes.
+
 To link: make a project at script.google.com with the files in `drive/`, run `setup`, deploy as a web app (run as me, access anyone), then enter the address and key in the app. Never commit the key.
 
 Each clip is sent as two files. The main one is for Instagram: 1080p H.264, or the original if it is HDR, already small, or shrinking is turned off. The `(form check)` one has no sound and is kept under 9 MB, because Claude's Drive connector cannot download files over 10 MB. Claude: use the `(form check)` file to look at technique.

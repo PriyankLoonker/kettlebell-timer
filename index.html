@@ -48,14 +48,24 @@ pre{white-space:pre-wrap;font:500 16px/1.5 Barlow,system-ui,sans-serif;margin:0;
 textarea,input{width:100%;font:500 17px/1.4 Barlow,system-ui,sans-serif;color:#f6f3ef;background:#0b0d10;border:1.5px solid #59606b;border-radius:10px;padding:12px}
 dialog{--bg:#171a1f;--ink:#f6f3ef;--soft:#a9adb4;--line:#59606b;--btn:#ff6a3d;--btnink:#0b0d10;width:min(94vw,520px);max-height:88vh;overflow:auto;border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.65)}dialog>div{display:flex;flex-direction:column;gap:12px}dialog h2{font:600 26px/1.1 Oswald,"Arial Narrow",sans-serif;margin:0}
-dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-pressed=true]{background:var(--ink);color:#0b0d10}progress{width:100%;height:12px;accent-color:#ff6a3d}label{display:grid;gap:6px}
+dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-pressed=true]{background:var(--ink);color:var(--bg)}progress{width:100%;height:12px;accent-color:#ff6a3d}label{display:grid;gap:6px}
 #vList{display:grid;gap:10px}#vList>div{border:1.5px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px}#vList .r{display:flex;gap:8px;align-items:center}#vList .r input{flex:1}
 .tick{display:flex;gap:12px;align-items:center}.tick input{width:26px;height:26px;flex:none;accent-color:#ff6a3d}
+#head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}#head h1{flex:1}
+#camBox{position:relative;flex:none;border-radius:10px;overflow:hidden;background:#000;width:84px;aspect-ratio:9/16}#cam{width:100%;height:100%;object-fit:cover;display:block}
+#head.framing{flex-direction:column}#head.framing #camBox{width:auto;height:min(30vh,300px);align-self:center}body.framing #cue{display:none}body.framing #face .big{font-size:64px}body.framing main{gap:8px}
+#clipsEnd:not([hidden])+#copy{background:none;color:var(--ink);border:1.5px solid var(--line);min-height:52px;font-size:19px}
+#camBox span{display:none}#camBox.rec{outline:3px solid #0b0d10}#camBox.rec span{display:block;position:absolute;inset:auto 0 0;background:#0b0d10;color:#fff;font-size:13px;text-align:center;padding:2px}
+#clips main{justify-content:flex-start;padding-top:12px}#cList{display:grid;gap:24px}#cList h2{font:600 24px/1.1 Oswald,"Arial Narrow",sans-serif;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 10px;margin-top:10px}.tiles>div{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.3}.tiles>div>button:last-child{margin-top:auto}
+.tile{position:relative;padding:0;overflow:hidden;aspect-ratio:3/4;background:#171a1f;border-width:3px}.tile img{width:100%;height:100%;object-fit:cover;display:block}.tile b{position:absolute;left:6px;bottom:6px;background:#0b0d10;color:#fff;font-size:13px;padding:2px 6px;border-radius:5px}
+.tile[aria-pressed=true]{border-color:#ff6a3d;background:#171a1f}.tile[aria-pressed=true]::after{content:"✓";position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:#ff6a3d;color:#0b0d10;line-height:26px}
+#cBar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:grid;gap:10px}#cGo:disabled{opacity:.5}#pVid{width:100%;max-height:50vh;background:#000;border-radius:10px}
 </style>
 </head>
 <body>
 <section class="app" id="home"><main><h1>Workouts</h1><div id="list" style="display:grid;gap:10px"></div><p class="soft" id="fresh"></p></main>
-  <div class="row"><button id="noteHome">Give feedback</button><button id="video">Upload videos</button></div><div class="row"><button id="link"></button></div></section>
+  <div class="row"><button id="clipsHome">Clips</button><button id="video">Upload from Photos</button></div><div class="row"><button id="noteHome">Give feedback</button><button id="link"></button></div></section>
 <section class="app" id="intro" hidden>
   <main><h1 id="iTitle"></h1><p class="cue" id="iSub"></p><ol id="iList"></ol>
   <p class="soft">Tap once when a set is done. Rests and carries run by themselves. Volume up, silent mode off.</p></main>
@@ -64,16 +74,24 @@ dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-p
 <section class="app" id="run" hidden>
   <div class="top"><span id="where"></span><span id="total"></span><button id="sound"></button></div>
   <div class="bars" id="bars"></div>
-  <main><h1 id="name"></h1><div id="face"></div><p class="do" id="dothis"></p><p class="cue" id="cue"></p>
+  <main><div id="head"><h1 id="name"></h1><div id="camBox" hidden><video id="cam" muted playsinline autoplay></video><span>Filming</span></div></div><div id="face"></div><p class="do" id="dothis"></p><p class="cue" id="cue"></p>
     <div class="step" id="adj" hidden><span>Reps you did</span><button id="less" aria-label="One rep fewer">−</button><strong id="reps"></strong><button id="more" aria-label="One rep more">+</button></div>
     <p class="next" id="next"></p></main>
+  <p class="soft" id="filmMsg" role="status" hidden></p>
   <button class="go" id="go"></button><div class="row" id="alt"></div>
+  <div class="row" id="filmRow"><button id="film">Film next set</button><button id="every" hidden>Every set</button><button id="flip" hidden>Flip</button><button id="mic" hidden>Mic off</button></div>
   <div class="row"><button id="back">Back</button><button id="pause">Pause</button><button id="skip">Skip block</button><button id="noteRun">Note</button></div>
 </section>
 <section class="app" id="end" hidden>
   <main><h1>Session done</h1><p class="cue" id="sent"></p><pre id="log"></pre></main>
-  <button class="go" id="copy">Copy log</button><div class="row"><button id="noteEnd">Add a note</button></div><div class="row"><button id="undo">Back to workout</button><button id="again">Do it again</button><button id="eHome">All workouts</button></div>
+  <button class="go" id="clipsEnd" hidden></button><button class="go" id="copy">Copy log</button><div class="row"><button id="noteEnd">Add a note</button></div><div class="row"><button id="undo">Back to workout</button><button id="again">Do it again</button><button id="eHome">All workouts</button></div>
 </section>
+<section class="app" id="clips" hidden>
+  <main><h1>Clips</h1><p class="soft" id="cSize"></p><p id="cNone">No clips yet. Tap Film next set during a workout.</p><div id="cList"></div></main>
+  <div id="cBar"><p class="soft" id="cMsg" role="status"></p><button class="go" id="cGo"></button><div class="row"><button id="cBack">Back</button><button id="cAll">Select all</button><button id="cClear">Delete uploaded</button></div></div>
+</section>
+<dialog id="player" aria-labelledby="pT"><div><h2 id="pT"></h2><video id="pVid" controls playsinline></video><p class="soft" id="pInfo"></p><p class="soft" id="pMsg" role="status"></p>
+  <button class="go" id="pShare">Save to Photos or share</button><div class="row"><button id="pDel">Delete</button><button data-close>Close</button></div></div></dialog>
 <dialog id="note" aria-labelledby="nT"><div><h2 id="nT">Feedback</h2>
   <div class="row"><button id="kApp">App</button><button id="kWork">Workout</button></div>
   <textarea id="noteText" rows="4" aria-label="Your feedback" placeholder="What should change? You can dictate this."></textarea>
@@ -90,5 +108,6 @@ dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-p
 <script src="app.js"></script>
 <script src="inbox.js"></script>
 <script src="video.js"></script>
+<script src="film.js"></script>
 </body>
 </html>

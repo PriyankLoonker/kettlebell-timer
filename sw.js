@@ -1,5 +1,5 @@
 // Network first, so a new workout shows as soon as it is pushed. Cache is for no signal.
-const C='kb-3',F=['./','index.html','app.js','inbox.js','video.js','workout.json','manifest.webmanifest','icon-180.png','icon-512.png','fonts/oswald-600.woff2','fonts/barlow-500.woff2','fonts/barlow-600.woff2'];
+const C='kb-4',F=['./','index.html','app.js','inbox.js','video.js','film.js','workout.json','manifest.webmanifest','icon-180.png','icon-512.png','fonts/oswald-600.woff2','fonts/barlow-500.woff2','fonts/barlow-600.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

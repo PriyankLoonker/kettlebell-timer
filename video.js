@@ -31,6 +31,14 @@ async function reel(file,i,tell){
 // Copy for technique checks: no sound, under 9 MB so Claude can open it.
 function check(file,i,tell){const rate=Math.max(25e4,Math.min(25e5,8*MB*8/i.sec));return encode(file,{...i,side:rate>12e5?720:480,rate,mute:true},tell)}
 
+// Clips filmed in the app: same picture, rewritten as a normal MP4 that every editor opens.
+async function rewrap(file){
+  const m=await lib(),input=new m.Input({source:new m.BlobSource(file),formats:m.ALL_FORMATS});
+  const output=new m.Output({format:new m.Mp4OutputFormat({fastStart:'in-memory'}),target:new m.BufferTarget()});
+  const c=await m.Conversion.init({input,output});if(!c.isValid)throw Error('cannot rewrap');
+  await c.execute();return new File([output.target.buffer],'clip.mp4',{type:'video/mp4'});
+}
+
 async function put(blob,name,tell){
   const size=6*MB,{session}=await post({type:'start',name,mime:blob.type||'video/quicktime'});
   for(let from=0;from<blob.size;from+=size){
@@ -51,11 +59,12 @@ function rows(){
 }
 const tell=(c,what)=>p=>{c.bar.hidden=false;c.bar.value=p;c.out.textContent=c.note=`${what} ${Math.round(p*100)}%`};
 async function one(c,n){
-  const base=`${today()} ${c.name.trim()||'form video '+(n+1)}`;let main=c.file,info=null,why='';
+  const base=c.base||`${today()} ${c.name.trim()||'form video '+(n+1)}`;let main=c.file,info=null,why='';
   try{c.out.textContent='Checking…';info=await inspect(c.file)}catch(e){why=' Sent as it was.'}
   if(info&&$('vSmall').checked)try{main=await reel(c.file,info,tell(c,'Shrinking'))}catch(e){why=` Not shrunk: ${e.message}.`}
+  if(c.rec&&main===c.file)try{main=await rewrap(c.file)}catch(e){}
   if(!c.mainSent){await put(main,base+(main===c.file?(c.file.name.match(/\.\w+$/)||['.mov'])[0]:'.mp4'),tell(c,'Uploading'));c.mainSent=main.size}
-  if(info)try{const f=await check(c.file,info,tell(c,'Making the form check copy'));await put(f,base+' (form check).mp4',tell(c,'Uploading the form check copy'))}catch(e){why+=' No form check copy.'}
+  if(info)try{const f=await check(c.file,info,tell(c,'Making the form check copy'));await put(f,base+' (form check).mp4',tell(c,'Uploading the form check copy'))}catch(e){why+=` No form check copy: ${e.message}.`;send(`${today()} app error ${Date.now()}.md`,`# App error, ${day(today())}\n\nNo form check copy for "${base}": ${e.message}\n\n${navigator.userAgent}\n`)}
   c.done=true;c.note=(c.mainSent<c.file.size?`Saved. ${mb(c.file.size)} down to ${mb(c.mainSent)}.`:`Saved, ${mb(c.mainSent)}.${info&&info.hdr?' HDR video, kept as it was.':''}`)+why;
 }
 $('video').onclick=()=>{if(!sending){clips=clips.filter(c=>!c.done);$('vFile').value='';$('vMsg').textContent=''}rows();$('vBox').showModal()};
