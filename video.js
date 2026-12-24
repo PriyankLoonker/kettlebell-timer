@@ -41,10 +41,12 @@ async function rewrap(file){
 
 async function put(blob,name,tell){
   const size=6*MB,{session}=await post({type:'start',name,mime:blob.type||'video/quicktime'});
+  let last;
   for(let from=0;from<blob.size;from+=size){
-    await post({type:'chunk',session,from,total:blob.size,data:await b64(blob.slice(from,from+size))});
+    last=await post({type:'chunk',session,from,total:blob.size,data:await b64(blob.slice(from,from+size))});
     tell(Math.min(1,(from+size)/blob.size));
   }
+  if(!last||!last.done)throw Error('Drive did not confirm it');
 }
 function rows(){
   $('vList').replaceChildren(...clips.map((c,n)=>{

@@ -149,14 +149,14 @@ $('cBack').onclick=()=>{if(clipsFrom==='end'&&W&&(st.i>=S.length||logs[W.id]))re
 $('cGo').onclick=async()=>{
   const todo=reels.filter(c=>picked.has(c.id));if(sending||!todo.length)return;
   if(!linked())return share(todo.map(clipFile),$('cMsg'));
-  sending=true;wake();let bad=0;
+  sending=true;wake();let bad=0,lost=0;
   for(const c of todo){const j=jobs[c.id]=jobs[c.id]||{file:clipFile(c),base:clipBase(c),rec:true};j.done=false;
     j.bar=document.createElement('progress');j.bar.max=1;j.bar.value=0;j.out=document.createElement('span');j.out.className='soft';j.out.textContent='Waiting'}
   $('cMsg').textContent='Keep the app open until this is done.';grid();
   for(const c of todo){const j=jobs[c.id];
-    try{await one(j,0);c.sent=true;picked.delete(c.id);delete jobs[c.id];await putClip(c).catch(()=>{});grid()}
+    try{await one(j,0);c.sent=true;if(j.note.includes('No form check'))lost++;await putClip(c).catch(()=>{});await drop([c.id])}
     catch(e){bad++;j.out.textContent=`Failed: ${e.message}.`}}
-  sending=false;$('cMsg').textContent=bad?`${bad} did not upload. Tap upload to try again.`:'All saved in Fitness videos.';count();grid();
+  sending=false;$('cMsg').textContent=bad?`${bad} did not upload. Tap upload to try again.`:`Saved in Fitness videos and deleted from this phone.${lost?` ${lost} without a form check copy.`:''}`;count();grid();
 };
-if(canFilm)dbDo('readonly',s=>s.getAll()).then(a=>{reels=[...a,...reels.filter(c=>!a.some(x=>x.id===c.id))];count()}).catch(()=>{});
+if(canFilm)dbDo('readonly',s=>s.getAll()).then(a=>{reels=[...a,...reels.filter(c=>!a.some(x=>x.id===c.id))];const old=reels.filter(c=>c.sent).map(c=>c.id);old.length?drop(old):count()}).catch(()=>{});
 count();if(!canFilm)$('clipsHome').hidden=true;filmSync();
