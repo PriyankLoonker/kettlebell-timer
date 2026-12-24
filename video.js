@@ -69,5 +69,5 @@ $('vGo').onclick=async()=>{
   }
   sending=true;rows();wake();$('vMsg').textContent='Keep the app open until every video says saved.';let bad=0;
   for(const [n,c] of clips.entries())if(!c.done)try{await one(c,n);c.bar.value=1;c.out.textContent=c.note}catch(e){bad++;c.out.textContent=c.note=`Failed: ${e.message}. Tap upload to try again.`}
-  sending=false;rows();$('vMsg').textContent=bad?`${bad} did not upload.`:'All saved in Form videos.';
+  sending=false;rows();$('vMsg').textContent=bad?`${bad} did not upload.`:'All saved in Fitness videos.';
 };

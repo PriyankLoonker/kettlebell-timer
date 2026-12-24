@@ -28,7 +28,7 @@ After training, tap Copy log and paste it into Claude.
 
 ## Feedback, logs and videos
 
-The app saves feedback notes with the lift and set they were made on. Once linked to Drive, it sends logs and notes to `Kettlebell app/Inbox` and videos to the `Form videos` folder (it can be moved anywhere in Drive). Claude: read the Inbox before writing new sessions. `App` notes are changes to this code, `Workout` notes are for the programme.
+The app saves feedback notes with the lift and set they were made on. Once linked to Drive, it sends logs and notes to `Kettlebell app/Inbox` and videos to the folder set as `VIDEOS` in the script properties (Fitness videos). Claude: read the Inbox before writing new sessions. `App` notes are changes to this code, `Workout` notes are for the programme.
 
 To link: make a project at script.google.com with the two files in `drive/`, run `setup`, deploy as a web app (run as me, access anyone), then enter the address and key in the app. Never commit the key.
 
