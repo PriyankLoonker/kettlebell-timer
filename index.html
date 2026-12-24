@@ -45,10 +45,15 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .row{display:flex;gap:8px}.row button{flex:1}
 ol{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1.5px solid var(--line)}li span:last-child{color:var(--soft);text-align:right}
 pre{white-space:pre-wrap;font:500 16px/1.5 Barlow,system-ui,sans-serif;margin:0;padding:14px;border:1.5px solid var(--line);border-radius:10px;-webkit-user-select:text;user-select:text}
+textarea,input{width:100%;font:500 17px/1.4 Barlow,system-ui,sans-serif;color:#f6f3ef;background:#0b0d10;border:1.5px solid #59606b;border-radius:10px;padding:12px}
+dialog{--bg:#171a1f;--ink:#f6f3ef;--soft:#a9adb4;--line:#59606b;--btn:#ff6a3d;--btnink:#0b0d10;width:min(94vw,520px);max-height:88vh;overflow:auto;border:0;border-radius:16px;padding:18px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}dialog>div{display:flex;flex-direction:column;gap:12px}dialog h2{font:600 26px/1.1 Oswald,"Arial Narrow",sans-serif;margin:0}
+dialog .go{min-height:58px;font-size:21px}dialog .go:disabled{opacity:.5}[aria-pressed=true]{background:var(--ink);color:#0b0d10}progress{width:100%;height:12px;accent-color:#ff6a3d}label{display:grid;gap:6px}
 </style>
 </head>
 <body>
-<section class="app" id="home"><main><h1>Workouts</h1><div id="list" style="display:grid;gap:10px"></div><p class="soft" id="fresh"></p></main></section>
+<section class="app" id="home"><main><h1>Workouts</h1><div id="list" style="display:grid;gap:10px"></div><p class="soft" id="fresh"></p></main>
+  <div class="row"><button id="noteHome">Give feedback</button><button id="video">Upload form video</button></div><div class="row"><button id="link"></button></div></section>
 <section class="app" id="intro" hidden>
   <main><h1 id="iTitle"></h1><p class="cue" id="iSub"></p><ol id="iList"></ol>
   <p class="soft">Tap once when a set is done. Rests and carries run by themselves. Volume up, silent mode off.</p></main>
@@ -61,12 +66,24 @@ pre{white-space:pre-wrap;font:500 16px/1.5 Barlow,system-ui,sans-serif;margin:0;
     <div class="step" id="adj" hidden><span>Reps you did</span><button id="less" aria-label="One rep fewer">−</button><strong id="reps"></strong><button id="more" aria-label="One rep more">+</button></div>
     <p class="next" id="next"></p></main>
   <button class="go" id="go"></button><div class="row" id="alt"></div>
-  <div class="row"><button id="back">Back</button><button id="pause">Pause</button><button id="skip">Skip block</button></div>
+  <div class="row"><button id="back">Back</button><button id="pause">Pause</button><button id="skip">Skip block</button><button id="noteRun">Note</button></div>
 </section>
 <section class="app" id="end" hidden>
-  <main><h1>Session done</h1><p class="cue">Copy this and paste it into Claude.</p><pre id="log"></pre></main>
-  <button class="go" id="copy">Copy log</button><div class="row"><button id="undo">Back to workout</button><button id="again">Do it again</button><button id="eHome">All workouts</button></div>
+  <main><h1>Session done</h1><p class="cue" id="sent"></p><pre id="log"></pre></main>
+  <button class="go" id="copy">Copy log</button><div class="row"><button id="noteEnd">Add a note</button></div><div class="row"><button id="undo">Back to workout</button><button id="again">Do it again</button><button id="eHome">All workouts</button></div>
 </section>
+<dialog id="note" aria-labelledby="nT"><div><h2 id="nT">Feedback</h2>
+  <div class="row"><button id="kApp">App</button><button id="kWork">Workout</button></div>
+  <textarea id="noteText" rows="4" aria-label="Your feedback" placeholder="What should change? You can dictate this."></textarea>
+  <button class="go" id="noteSave">Save</button><button data-close>Close</button>
+  <div id="noteOld"><p class="soft">Your last notes</p><pre id="noteList"></pre><div class="row" style="margin-top:10px"><button id="noteCopy">Copy all feedback</button></div></div><p class="soft" id="noteSaved" role="status"></p></div></dialog>
+<dialog id="vBox" aria-labelledby="vT"><div><h2 id="vT">Upload form video</h2>
+  <label>Video<input type="file" id="vFile" accept="video/*"></label><label>What is it?<input id="vName" maxlength="80" placeholder="Left press 24, set 5"></label>
+  <progress id="vBar" max="1" value="0" hidden></progress><p class="soft" id="vMsg" role="status"></p><button class="go" id="vGo"></button><button data-close>Close</button></div></dialog>
+<dialog id="linkBox" aria-labelledby="lT"><div><h2 id="lT">Link Google Drive</h2><p class="soft">Logs, feedback and videos then go straight to your Drive. The key stays on this phone.</p>
+  <label>Web address<input id="lUrl" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></label><label>Key<input id="lKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <p class="soft" id="lMsg" role="status"></p><button class="go" id="lSave">Link</button><button id="unlink">Remove link</button><button data-close>Close</button></div></dialog>
 <script src="app.js"></script>
+<script src="inbox.js"></script>
 </body>
 </html>

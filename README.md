@@ -26,4 +26,10 @@ Edit `workout.json` only, then push to `main`. The app loads it the next time it
 
 After training, tap Copy log and paste it into Claude.
 
+## Feedback, logs and videos
+
+The app saves feedback notes with the lift and set they were made on. Once linked to Drive, it sends logs and notes to `Kettlebell app/Inbox` and videos to `Kettlebell app/Form videos`. Claude: read the Inbox before writing new sessions. `App` notes are changes to this code, `Workout` notes are for the programme.
+
+To link: make a project at script.google.com with the two files in `drive/`, run `setup`, deploy as a web app (run as me, access anyone), then enter the address and key in the app. Never commit the key.
+
 This repo is public. Keep health data and training history out of it.

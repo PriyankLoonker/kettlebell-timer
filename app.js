@@ -39,7 +39,7 @@ function say(t){if(st.mute)return;try{speechSynthesis.cancel();speechSynthesis.s
 // Moving through the session
 function go(i){
   st.i=i;st.left=null;said=-1;
-  if(i>=S.length){st.t1=st.t1||Date.now();st.end=0;logs[W.id]=summary();save();say('Session done.');return draw()}
+  if(i>=S.length){st.t1=st.t1||Date.now();st.end=0;logs[W.id]=summary();save();send(`${W.date} log ${Date.now()}.md`,fullLog());say('Session done.');return draw()}
   const s=S[i];st.end=s.sec?Date.now()+s.sec*1000:0;save();draw();
   if(s.k==='rest'){const n=nextLift(i);say(`Rest ${s.sec} seconds. Next, ${n.name}.`)}
   else{beep(990,.5);if(s.emom){if(s.n===1)say(`${s.name}. ${s.say}.`);else if(s.n%5===0)say('Round '+s.n)}else say(`${s.name}. ${amount(s)}.`)}
@@ -68,6 +68,8 @@ function summary(){
   return L.join('\n');
 }
 
+const fullLog=()=>(logs[W.id]||summary())+notesFor(W.id);
+
 // Screens
 const show=id=>{for(const x of['home','intro','run','end'])$(x).hidden=x!==id;scrollTo(0,0)};
 function home(){
@@ -75,19 +77,19 @@ function home(){
   const t=today(),next=D.sessions.find(s=>!logs[s.id]);
   $('list').replaceChildren(...D.sessions.map(s=>{const b=document.createElement('button');b.className='card'+(s===next?' now':'');
     b.innerHTML=`${esc(day(s.date))}${s.date===t?', today':''}${logs[s.id]?', done':''}<strong>${esc(s.title)}</strong>About ${esc(s.minutes)} min`;b.onclick=()=>open_(s.id);return b}));
-  $('fresh').textContent=D.updated?`Plan updated ${day(D.updated)}. Paste your logs into Claude to get the next sessions.`:'Could not load the workouts. Check your connection and reopen the app.';
+  $('fresh').textContent=D.updated?`Plan updated ${day(D.updated)}. Ask Claude for the next sessions.`:'Could not load the workouts. Check your connection and reopen the app.';
 }
 function open_(id){
   W=D.sessions.find(s=>s.id===id);build(W);
   if(st.id===id&&st.i>=0)return draw();
-  if(logs[id]){$('log').textContent=logs[id];$('undo').hidden=true;document.body.className='';return show('end')}
+  if(logs[id]){$('log').textContent=fullLog();$('undo').hidden=true;document.body.className='';return show('end')}
   st={...st,id,i:-1,log:{},t0:0,t1:0};save();draw();
 }
 function draw(){
   const i=st.i;
   if(i<0){document.body.className='';show('intro');$('iTitle').textContent=W.title;$('iSub').textContent=`${day(W.date)}. About ${W.minutes} min. Bells: ${W.bells}.`;
     $('iList').innerHTML=B.map(k=>`<li><span>${esc(k.name)}</span><span>${k.items?`${k.rounds} rounds`:k.everyMinute?`${k.sets} rounds, 1 a minute`:`${k.sets} × ${k.seconds?k.seconds+' s':k.left?`L${k.left}/R${k.right}`:k.reps}`}</span></li>`).join('');return}
-  if(i>=S.length){document.body.className='';$('log').textContent=logs[W.id]||summary();$('undo').hidden=false;return show('end')}
+  if(i>=S.length){document.body.className='';$('log').textContent=fullLog();$('undo').hidden=false;return show('end')}
   const s=S[i],isRest=s.k==='rest',nx=nextLift(i);
   if($('run').hidden)show('run');document.body.className=isRest?'':'work';
   $('where').textContent=B[s.b].name;$('sound').textContent=st.mute?'Sound off':'Sound on';
